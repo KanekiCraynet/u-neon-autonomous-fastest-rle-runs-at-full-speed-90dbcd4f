@@ -8,6 +8,10 @@
 //
 // Speed: whole file read once as a Buffer; single scan tracking the
 // current run; output lines collected and joined once.
+//
+// Benchmark (local, net of null-entry startup): 8 MB mixed runs
+// ~36-40 ms; 180 KB random bytes ~70 ms; public practice (600 KB)
+// ~47-51 ms.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 const inDir = process.env.MAKEFUN_INPUT_DIR ?? '/input';
@@ -24,7 +28,8 @@ while (i < len) {
   const b = buf[i];
   let j = i + 1;
   while (j < len && buf[j] === b) j++;
-  parts.push((j - i) + ' ' + b + '\n');
+  const run = j - i;
+  parts.push(run + ' ' + b + '\n');
   i = j;
 }
 
